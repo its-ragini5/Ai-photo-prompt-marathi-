@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Photo Prompts Marathi — सुंदर फोटो कल्पना पाहा आणि त्यांचे AI prompts एका क्लिकमध्ये copy करा.">
+<meta name="theme-color" content="#24164b">
+<title>AI Photo Prompts Marathi</title>
+<style>
+:root{--ink:#21183b;--muted:#746d86;--purple:#6d42d8;--purple2:#8d68f0;--bg:#f7f5fc;--card:#fff;--line:#e9e4f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(130deg,#24164b,#5630a7 65%,#8763e8);color:white;padding:28px 18px 36px}
+.wrap{max-width:1080px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.2px;font-size:17px}.lang{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:20px;padding:8px 12px}
+.hero{text-align:center;padding:35px 0 10px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:0 0 12px}.hero p{margin:0 auto 22px;max-width:600px;color:#e7defd;line-height:1.6}
+.search{max-width:620px;margin:auto;display:flex;background:white;border-radius:14px;padding:6px;box-shadow:0 10px 30px #180c3a30}.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;color:var(--ink);font-size:15px}.search button{border:0;border-radius:10px;background:var(--purple);color:white;padding:0 18px;font-weight:700}
+main{padding:25px 16px 55px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:6px 0 16px}.intro h2{font-size:23px;margin:0}.intro p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.filters{display:flex;gap:8px;overflow:auto;padding:3px 0 16px}.filter{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 14px;border-radius:30px;font-weight:600}.filter.active{background:var(--purple);color:white;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #2b1a5010;display:flex;flex-direction:column}.photo{height:220px;position:relative;background:#ded6f2}.photo img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;left:12px;top:12px;background:#ffffffeb;color:#4b318b;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
+.content{padding:15px;display:flex;flex-direction:column;gap:10px;flex:1}.content h3{margin:0;font-size:18px}.desc{margin:0;color:var(--muted);font-size:13px}.prompt{background:#f6f3fc;border:1px solid #eee8fa;border-radius:11px;padding:11px;color:#51476b;font-size:12px;line-height:1.55;max-height:92px;overflow:auto}.copy{border:0;border-radius:11px;background:var(--purple);color:white;padding:11px 14px;font-weight:750;font-size:14px;cursor:pointer}.copy:active{transform:scale(.99)}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:15px}
+.note{margin-top:25px;background:#eee9fb;border:1px solid #e1d8f7;border-radius:16px;padding:17px;color:#4e4070;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo{height:175px}.content{padding:12px}.content h3{font-size:16px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.photo{height:230px}.intro{display:block}.hero{padding-top:27px}.search button{padding:0 13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="brand">✦ AI PHOTO PROMPTS MARATHI</div><button class="lang" id="langBtn" type="button">मराठी</button></div>
+  <section class="hero">
+   <h1 id="heroTitle">तुझ्या फोटोसाठी सुंदर AI Prompts ✨</h1>
+   <p id="heroSub">फोटोची कल्पना पाहा, आवडलेला Prompt निवडा आणि एका क्लिकमध्ये Copy करा.</p>
+   <div class="search"><input id="search" type="search" placeholder="Prompt किंवा style शोधा..."><button id="searchBtn" type="button">Search</button></div>
+  </section>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro"><div><h2 id="sectionTitle">Explore Photo Prompts</h2><p id="count">तुझ्यासाठी निवडलेले फोटो styles</p></div></div>
+ <nav class="filters" id="filters" aria-label="Prompt categories"></nav>
+ <section class="grid" id="grid"></section>
+ <aside class="note"><strong>टीप:</strong> हे prompts AI image generator मध्ये वापरता येतात. व्यक्तीचा स्वतःचा फोटो वापरताना त्यांची परवानगी घ्या. AI tool नुसार परिणाम बदलू शकतात.</aside>
+</main>
+<footer>© 2026 AI Photo Prompts Marathi · Made with creativity ✦</footer>
+<script>
+const items=[
+{id:1,title:"Golden Hour Portrait",category:"Portrait",desc:"संध्याकाळच्या मऊ सोनेरी प्रकाशातील portrait.",img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",prompt:"Create a natural, realistic golden-hour portrait using the reference photo. Keep the person's identity and facial features unchanged. Add warm sunset light, soft background blur, natural skin texture, realistic camera details and an elegant cinematic look. Do not alter the face."},
+{id:2,title:"Professional Photographer",category:"Portrait",desc:"Professional camera look आणि soft background blur.",img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85",prompt:"Enhance the reference photo into a professional photographer-style portrait. Preserve the exact face, identity, expression and natural features. Use balanced studio lighting, realistic colors, sharp subject focus and a softly blurred background. Avoid plastic skin and excessive retouching."},
+{id:3,title:"Pink Floral Aesthetic",category:"Aesthetic",desc:"फुलांचा सुंदर आणि soft aesthetic mood.",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",prompt:"Create a soft pink floral aesthetic portrait from the reference photo. Keep the same person's face and identity unchanged. Add delicate pink flowers, gentle diffused daylight, pastel tones, natural details and a dreamy but photorealistic finish."},
+{id:4,title:"Rainy Night Mood",category:"Aesthetic",desc:"पावसाळी रात्रीचा cinematic vibe.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",prompt:"Turn the reference photo into a cinematic rainy-night portrait. Preserve the person's real face and identity. Add soft reflections, subtle city lights, a calm night atmosphere, realistic rain in the background and natural photographic detail. Keep the subject clear."},
+{id:5,title:"Nature Dream",category:"Nature",desc:"हिरवळ आणि नैसर्गिक प्रकाश.",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",prompt:"Create a realistic nature-inspired portrait using the reference photo. Keep the person's face and identity exactly the same. Add a lush green outdoor background, gentle natural sunlight, soft depth of field and true-to-life colors. Make it look like a real photograph."},
+{id:6,title:"Sunset Silhouette",category:"Nature",desc:"सूर्यास्तातील warm cinematic scene.",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",prompt:"Create a beautiful cinematic sunset scene based on the reference photo. Preserve the subject's identity and natural appearance. Use warm amber sunlight, a soft glowing sky, realistic shadows, subtle lens depth and professional photography quality."}
+];
+const cats=["All","Portrait","Aesthetic","Nature"];let active="All";let english=false;
+const grid=document.getElementById("grid"),filters=document.getElementById("filters"),search=document.getElementById("search");
+function renderFilters(){filters.innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(active===c?" active":"");b.textContent=c==="All"?(english?"All":"सर्व"):c;b.onclick=()=>{active=c;renderFilters();render()};filters.appendChild(b)})}
+function render(){let q=search.value.toLowerCase().trim();let list=items.filter(x=>(active==="All"||x.category===active)&&(x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)||x.prompt.toLowerCase().includes(q)));document.getElementById("count").textContent=list.length+" "+(english?"prompts available":"Prompts उपलब्ध");grid.innerHTML="";if(!list.length){grid.innerHTML='<div class="empty">काही सापडले नाही. दुसरा शब्द शोधून पाहा.</div>';return}
+list.forEach(x=>{let card=document.createElement("article");card.className="card";let photo=document.createElement("div");photo.className="photo";let img=document.createElement("img");img.src=x.img;img.alt=x.title;img.loading="lazy";img.onerror=()=>{photo.style.background="linear-gradient(135deg,#d8cafa,#f7d9e8)";img.style.display="none"};let tag=document.createElement("span");tag.className="tag";tag.textContent=x.category;photo.append(img,tag);let content=document.createElement("div");content.className="content";let h=document.createElement("h3");h.textContent=x.title;let d=document.createElement("p");d.className="desc";d.textContent=x.desc;let p=document.createElement("div");p.className="prompt";p.textContent=x.prompt;let btn=document.createElement("button");btn.className="copy";btn.textContent=english?"Copy Prompt":"Prompt Copy करा";btn.onclick=async()=>{try{await navigator.clipboard.writeText(x.prompt);btn.textContent=english?"Copied! ✓":"Copy झाले! ✓";setTimeout(()=>btn.textContent=english?"Copy Prompt":"Prompt Copy करा",1600)}catch(e){let t=document.createElement("textarea");t.value=x.prompt;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();btn.textContent="Copy झाले! ✓";setTimeout(()=>btn.textContent="Prompt Copy करा",1600)}};content.append(h,d,p,btn);card.append(photo,content);grid.appendChild(card)})}
+document.getElementById("searchBtn").onclick=render;search.addEventListener("input",render);
+document.getElementById("langBtn").onclick=()=>{english=!english;document.getElementById("langBtn").textContent=english?"English":"मराठी";document.getElementById("heroTitle").textContent=english?"Beautiful AI prompts for your photos ✨":"तुझ्या फोटोसाठी सुंदर AI Prompts ✨";document.getElementById("heroSub").textContent=english?"Browse a photo idea, choose a prompt and copy it in one click.":"फोटोची कल्पना पाहा, आवडलेला Prompt निवडा आणि एका क्लिकमध्ये Copy करा.";document.getElementById("sectionTitle").textContent=english?"Explore Photo Prompts":"Explore Photo Prompts";document.getElementById("searchBtn").textContent=english?"Search":"शोधा";search.placeholder=english?"Search prompts or styles...":"Prompt किंवा style शोधा...";renderFilters();render()};
+renderFilters();render();
+</script>
+</body>
+</html>
